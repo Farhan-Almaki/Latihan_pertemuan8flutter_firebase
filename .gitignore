@@ -46,3 +46,7 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# Firebase Service Account Credentials
+service-account.json
+backend/php/service-account.json
