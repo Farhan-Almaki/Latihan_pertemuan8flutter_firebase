@@ -80,7 +80,7 @@ class _NotificationDetailScreenState extends State<NotificationDetailScreen> {
                 height: 200,
                 width: double.infinity,
                 fit: BoxFit.cover,
-                errorBuilder: (_, __, ___) => const Center(
+                errorBuilder: (_, _, _) => const Center(
                   child: Text('Gagal memuat gambar notifikasi'),
                 ),
               ),
