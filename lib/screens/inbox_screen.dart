@@ -2,31 +2,31 @@ import 'package:flutter/material.dart';
 import 'package:tugas_am_pertemuan9/api/api_service.dart';
 import 'package:tugas_am_pertemuan9/models/app_notification.dart';
 import 'package:tugas_am_pertemuan9/notification_detail_screen.dart';
- 
+
 /// Kotak Masuk → GET /api/me/notifications
 class InboxScreen extends StatefulWidget {
   const InboxScreen({super.key});
- 
+
   @override
   State<InboxScreen> createState() => _InboxScreenState();
 }
- 
+
 class _InboxScreenState extends State<InboxScreen> {
   late Future<NotificationPage> _future;
   bool _unreadOnly = false;
- 
+
   @override
   void initState() {
     super.initState();
     _future = ApiService.getNotifications();
   }
- 
+
   Future<void> _reload() async {
     final future = ApiService.getNotifications(unreadOnly: _unreadOnly);
     setState(() => _future = future);
     await future;
   }
- 
+
   Future<void> _markAllRead() async {
     try {
       await ApiService.markAllAsRead();
@@ -37,7 +37,7 @@ class _InboxScreenState extends State<InboxScreen> {
           .showSnackBar(SnackBar(content: Text(e.message)));
     }
   }
- 
+
   Future<void> _open(AppNotification n) async {
     // Halaman detail yang sama dengan saat notifikasi push di-klik.
     // Di dalamnya otomatis memanggil PATCH .../read
@@ -49,7 +49,7 @@ class _InboxScreenState extends State<InboxScreen> {
     );
     _reload(); // perbarui status "dibaca"
   }
- 
+
   String _formatTime(DateTime t) {
     final diff = DateTime.now().difference(t);
     if (diff.inMinutes < 1) return 'baru saja';
@@ -57,7 +57,7 @@ class _InboxScreenState extends State<InboxScreen> {
     if (diff.inDays < 1) return '${diff.inHours} jam lalu';
     return '${t.day}/${t.month}/${t.year}';
   }
- 
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -137,10 +137,33 @@ class _InboxScreenState extends State<InboxScreen> {
                                       : FontWeight.bold,
                                 ),
                               ),
-                              subtitle: Text(
-                                n.body,
-                                maxLines: 2,
-                                overflow: TextOverflow.ellipsis,
+                              subtitle: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    n.body,
+                                    maxLines: 2,
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
+                                  if (n.imageUrl != null &&
+                                      n.imageUrl!.isNotEmpty) ...[
+                                    const SizedBox(height: 6),
+                                    ClipRRect(
+                                      borderRadius: BorderRadius.circular(6),
+                                      child: Image.network(
+                                        n.imageUrl!,
+                                        width: 48,
+                                        height: 48,
+                                        fit: BoxFit.cover,
+                                        errorBuilder: (_, __, ___) =>
+                                            const Icon(
+                                          Icons.broken_image,
+                                          size: 32,
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ],
                               ),
                               trailing: Text(
                                 _formatTime(n.createdAt),
@@ -159,13 +182,13 @@ class _InboxScreenState extends State<InboxScreen> {
     );
   }
 }
- 
+
 class _ErrorView extends StatelessWidget {
   final String message;
   final VoidCallback onRetry;
- 
+
   const _ErrorView({required this.message, required this.onRetry});
- 
+
   @override
   Widget build(BuildContext context) {
     return Center(

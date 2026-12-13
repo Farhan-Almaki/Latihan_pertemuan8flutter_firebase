@@ -1,26 +1,26 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:tugas_am_pertemuan9/api/api_service.dart';
- 
+
 /// Halaman yang dibuka ketika notifikasi di-klik
 /// (dari notifikasi push maupun dari Kotak Masuk).
 class NotificationDetailScreen extends StatefulWidget {
   final Map<String, dynamic> data;
- 
+
   const NotificationDetailScreen({super.key, required this.data});
- 
+
   @override
   State<NotificationDetailScreen> createState() =>
       _NotificationDetailScreenState();
 }
- 
+
 class _NotificationDetailScreenState extends State<NotificationDetailScreen> {
   @override
   void initState() {
     super.initState();
     _markAsRead();
   }
- 
+
   /// [Materi 9] Backend mengirim "notification_id" di data payload.
   /// Jika ada, beri tahu backend bahwa notifikasi ini sudah dibaca.
   Future<void> _markAsRead() async {
@@ -40,16 +40,19 @@ class _NotificationDetailScreenState extends State<NotificationDetailScreen> {
       debugPrint('[API] Gagal menandai dibaca: $e');
     }
   }
- 
+
   @override
   Widget build(BuildContext context) {
     final data = widget.data;
-    // Pisahkan title, body & notification_id dari data tambahan
+    // Pisahkan title, body, notification_id & image_url dari data tambahan
     final extraData = Map<String, dynamic>.from(data)
       ..remove('title')
       ..remove('body')
-      ..remove('notification_id');
- 
+      ..remove('notification_id')
+      ..remove('image_url');
+
+    final imageUrl = data['image_url']?.toString();
+
     return Scaffold(
       appBar: AppBar(title: const Text('Detail Notifikasi')),
       body: ListView(
@@ -68,8 +71,22 @@ class _NotificationDetailScreenState extends State<NotificationDetailScreen> {
             style: const TextStyle(fontSize: 16),
             textAlign: TextAlign.center,
           ),
+          if (imageUrl != null && imageUrl.isNotEmpty) ...[
+            const SizedBox(height: 16),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(12),
+              child: Image.network(
+                imageUrl,
+                height: 200,
+                width: double.infinity,
+                fit: BoxFit.cover,
+                errorBuilder: (_, __, ___) => const Center(
+                  child: Text('Gagal memuat gambar notifikasi'),
+                ),
+              ),
+            ),
+          ],
           const Divider(height: 32),
- 
           const Text(
             'Data tambahan (data payload):',
             style: TextStyle(fontWeight: FontWeight.bold),
