@@ -16,16 +16,16 @@ Project aplikasi mobile berbasis Flutter (`tugas_am_pertemuan9`) yang terintegra
 ## Dokumentasi Tampilan
 <table>
   <tr>
-    <td align="center"><b>1. Dashboard & Profil User</b></td>
-    <td align="center"><b>2. Kotak Masuk Notifikasi</b></td>
-    <td align="center"><b>3. Detail & Gambar Notifikasi</b></td>
-    <td align="center"><b>4. User & Device Terdaftar (Web Admin)</b></td>
-    <td align="center"><b>5. Riwayat Status Dibaca (Web Admin)</b></td>
+    <td align="center"><b>1. Dashboard, Profil & Push Notifikasi</b></td>
+    <td align="center"><b>2. Detail Notifikasi</b></td>
+    <td align="center"><b>3. Kirim Notifikasi (Web Admin)</b></td>
+    <td align="center"><b>4. User & Device Terdaftar</b></td>
+    <td align="center"><b>5. Riwayat Status Dibaca</b></td>
   </tr>
   <tr>
-    <td align="center"><img src="assets/screenshot/ss1.png" width="220" alt="Dashboard dan Profil User"></td>
-    <td align="center"><img src="assets/screenshot/ss2.png" width="220" alt="Kotak Masuk Notifikasi"></td>
-    <td align="center"><img src="assets/screenshot/ss3.png" width="220" alt="Detail dan Gambar Notifikasi"></td>
+    <td align="center"><img src="assets/screenshot/ss1.jpeg" width="220" alt="Dashboard Profil dan Push Notifikasi"></td>
+    <td align="center"><img src="assets/screenshot/ss2.jpeg" width="220" alt="Detail Notifikasi"></td>
+    <td align="center"><img src="assets/screenshot/ss3.png" width="260" alt="Form Kirim Notifikasi Web Admin"></td>
     <td align="center"><img src="assets/screenshot/ss4.png" width="260" alt="User dan Device Terdaftar"></td>
     <td align="center"><img src="assets/screenshot/ss5.png" width="260" alt="Riwayat Status Dibaca"></td>
   </tr>
