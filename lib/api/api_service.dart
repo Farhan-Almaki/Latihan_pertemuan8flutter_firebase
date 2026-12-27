@@ -34,7 +34,7 @@ class ApiService {
 
   /// Header untuk setiap request.
   /// Firebase ID token dikirim sebagai Bearer token → backend tahu siapa kita.
-  static Future> _headers() async {
+  static Future<Map<String, String>> _headers() async {
     final user = FirebaseAuth.instance.currentUser;
     if (user == null) {
       throw ApiException('Anda belum login', statusCode: 401);
@@ -50,7 +50,7 @@ class ApiService {
 
   /// Kirim request lalu kembalikan JSON respons (Map).
   /// Melempar [ApiException] jika gagal.
-  static Future> _send(
+  static Future<Map<String, dynamic>> _send(
     String method,
     String path, {
     Map<String, dynamic>? body,
